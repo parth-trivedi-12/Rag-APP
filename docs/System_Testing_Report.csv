@@ -1,0 +1,24 @@
+Test ID,Module,Test Description,Input Data,Expected Result,Actual Result,Status
+ST01,Authentication,User Registration,"Name, Email, Password",Account created & redirected to Dashboard,Registration successful and redirected,PASS
+ST02,Authentication,Duplicate Email Check,Existing email address,"System shows ""Email already exists"" error",Error triggered correctly,PASS
+ST03,Authentication,User Login,Correct Email & Password,Login successful & JWT token stored,JWT stored in localStorage,PASS
+ST04,Authentication,Account Logout,Click Sign Out button,Local session cleared & redirected to Home,Session cleared and redirected,PASS
+ST05,Authentication,Name Validation (Special Chars),"Register with ""John@#""","System shows error: ""Special characters not allowed""",Validation error displayed,PASS
+ST06,Authentication,Name Validation (Numeric),"Register with ""12345""","System shows error: ""Name must be alphabetic""",Validation error displayed,PASS
+ST07,Authentication,Empty Field Validation,Submit empty registration form,System highlights missing fields,Required fields highlighted,PASS
+ST08,Security,Unauthorized Redirect,Access /dashboard while logged out,Forced redirect to /login page,Redirected to login as expected,PASS
+ST09,Document Management,PDF Upload & Indexing,Sample 5-page PDF file,Status changes from Processing to Completed,Status updated to Completed,PASS
+ST10,Document Management,Large File Handling,15MB File (exceeds limit),"Error: ""File too large"" is displayed",Size error displayed,PASS
+ST11,Document Management,Multi-Format Support,.docx and .txt files uploaded,Both file types are parsed successfully,Both formats indexed successfully,PASS
+ST12,Document Management,Document Listing,"Visit ""My Documents"" page",List shows all uploaded files with meta-data,File list rendered correctly,PASS
+ST13,Document Management,Document Deletion,Click delete icon,File removed from DB & Vector Store,Data purged from DB and Pinecone,PASS
+ST14,Chat (RAG),Basic AI Query,Question about uploaded PDF,AI retrieves context & answers accurately,Correct context retrieved and answered,PASS
+ST15,Chat (RAG),Source Attribution,"Question found in ""Doc A""",Response includes Doc A as a source citation,Doc A cited correctly,PASS
+ST16,Chat (RAG),Out-of-Context Handling,Question not in documents,AI states information is not available,"AI responded with ""Information not found""",PASS
+ST17,Chat (RAG),Chat Session Persistence,Refresh page during chat,Previous messages & history remain visible,Chat history reloaded successfully,PASS
+ST18,Chat (RAG),New Session Creation,"Click ""New Chat""",Fresh screen with new session ID created,New session initialized,PASS
+ST19,Chat (RAG),Streaming Response,Long question entered,Text appears token-by-token in real-time,Text streamed via SSE,PASS
+ST20,Navigation,Home Navigation,"Click ""Back to home"" from Login",User navigates to the Landing Page,Navigated to landing page,PASS
+ST21,UI/UX,Responsive Layout,Switch to mobile device view,Navbar collapses to hamburger menu,Hamburger menu displayed on mobile,PASS
+ST22,UI/UX,Loading States,Upload large file,Spinner is visible during process,Loading spinner active during upload,PASS
+ST23,System Integration,End-to-End Flow,Login -> Upload -> Chat -> Delete,Full document lifecycle handles without error,Full flow verified successfully,PASS

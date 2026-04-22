@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# Environment variables
+.env
+
+# Next.js build output
+.next/
+out/
+build/
+
+# Mac OS
+.DS_Store

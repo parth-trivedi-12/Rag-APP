@@ -1,0 +1,65 @@
+Test ID,Category,Test Description,Input Data,Expected Result,Status
+AS01,Authentication,User Registration,Valid details,Account created successfully,PASS
+AS02,Authentication,Duplicate Email Check,Existing email,Error: Email already exists,PASS
+AS03,Authentication,Empty Email/Password,Blank fields,Error: Fields required,PASS
+AS04,Authentication,Short Password,2 character password,Error: Password too short,PASS
+AS05,Authentication,Invalid Email Format,test.com (no @),Error: Invalid email,PASS
+AS06,Authentication,Valid User Login,Correct credentials,Access token generated,PASS
+AS07,Authentication,Incorrect Password,Wrong password,Error: Invalid credentials,PASS
+AS08,Authentication,Non-existent User,Wrong email,Error: User not found,PASS
+AS09,Authentication,Name with Special Characters,"John@Doe!","Error: Name cannot contain special characters",PASS
+AS10,Authentication,Name with Numbers,"John123","Error: Name cannot contain numbers",PASS
+AS11,Authentication,Empty Name Field,"(blank)","Error: Name is required",PASS
+AS12,Authentication,Minimum Name Length,"A","Error: Name too short (min 3 chars)",PASS
+AS13,Security,Unauthorized URL Access,Directly visit /dashboard,Redirect to /login,PASS
+AS14,Security,Secure Logout,Click Logout,Local token cleared,PASS
+AS15,Security,JWT Expiration,Modify token in localStorage,Forced logout on next request,PASS
+AS16,Security,Cross-Site Access,Try access from another domain,CORS policy blocks request,PASS
+DM01,Document Mgmt,PDF Upload,Valid PDF,Status: Processing,PASS
+DM02,Document Mgmt,TXT Upload,Valid TXT,Status: Processing,PASS
+DM03,Document Mgmt,DOCX Upload,Valid DOCX,Status: Processing,PASS
+DM04,Document Mgmt,Unsupported Format,.zip file,Error: Unsupported file type,PASS
+DM05,Document Mgmt,Large File Limit,15MB file,Error: File too large,PASS
+DM06,Document Mgmt,Empty File,0 byte file,Error: File is empty,PASS
+DM07,Document Mgmt,Unicode Filenames,नमस्ते.pdf,File processed correctly,PASS
+DM08,Document Mgmt,Spaces in Filename,My Report.pdf,File processed correctly,PASS
+DM09,Document Mgmt,Long Filename,100+ character name,System handles correctly,PASS
+DM10,Document Mgmt,Processing State,Check status after upload,"Status stays ""Processing""",PASS
+DM11,Document Mgmt,Completion State,Check status after indexing,"Status changes to ""Completed""",PASS
+DM12,Document Mgmt,Failed Processing,Upload corrupted PDF,"Status changes to ""Failed""",PASS
+DM13,Document Mgmt,List Documents,View Dashboard,User sees their own files only,PASS
+DM14,Document Mgmt,Delete Document,Click delete icon,File removed from DB,PASS
+DM15,Document Mgmt,Vector Deletion,Delete document,Pinecone vectors removed,PASS
+DM16,Document Mgmt,Concurrent Uploads,Two browser tabs uploading,Both files processed correctly,PASS
+DM17,Document Mgmt,File Size Display,Check list view,Correct file size shown,PASS
+DM18,Document Mgmt,Upload History,Upload multiple files,List shows all in descending order,PASS
+RC01,RAG Chat,Basic Query,Fact from document,AI provides accurate answer,PASS
+RC02,RAG Chat,Multi-page Query,Info spread across pages,AI combines info correctly,PASS
+RC03,RAG Chat,No Context Query,Ask about moon (not in doc),AI admits it doesn't know,PASS
+RC04,RAG Chat,General Greeting,Hello,AI responds politely,PASS
+RC05,RAG Chat,Source Citation,Ask specific question,AI cites correct filename,PASS
+RC06,RAG Chat,Multi-doc Retrieval,Ask from two different docs,AI cites both documents,PASS
+RC07,RAG Chat,New Session,Click New Chat,Empty message list shown,PASS
+RC08,RAG Chat,Session Auto-titling,Ask first question,Session named after question,PASS
+RC09,RAG Chat,Chat history,Navigate back to chat,Old messages are loaded,PASS
+RC10,RAG Chat,Empty Message,Click send with no text,Nothing happens,PASS
+RC11,RAG Chat,Very Long Query,1000 word question,System handles input correctly,PASS
+RC12,RAG Chat,Special characters,Ask using SQL symbols,Sanitized input processed,PASS
+RC13,RAG Chat,SSE Streaming,Ask any question,Words appear one by one,PASS
+RC14,RAG Chat,Answer Formatting,Ask for a list,AI outputs markdown list,PASS
+RC15,RAG Chat,Session Switching,Click another chat in history,Correct messages load,PASS
+RC16,RAG Chat,Token Monitoring,Check backend logs,Tokens count within limits,PASS
+RC17,RAG Chat,Context Window,Very large document,Relevant chunks prioritized,PASS
+RC18,RAG Chat,AI Personality,Ask about its identity,Identifies as AI Assistant,PASS
+RC19,RAG Chat,Pinecone Fetch,Internal check,Similarity retrieval works,PASS
+RC20,RAG Chat,End Session,Complete chat session,All messages saved to DB,PASS
+UX01,UI/UX,Navbar Toggle,Click hamburger icon,Mobile menu opens,PASS
+UX02,UI/UX,Active Sidebar Link,Click Dashboard,Link is highlighted,PASS
+UX03,UI/UX,Loading Spinner,Start upload,Spinner is visible,PASS
+UX04,UI/UX,Back to Home,Click login back button,Goes to landing page,PASS
+UX05,UI/UX,Error Toasts,Failed login,Toast appears at top-right,PASS
+UX06,UI/UX,Typography Check,View landing page,Consistent fonts used,PASS
+UX07,UI/UX,Tab Navigation,Use TAB key,Correct focus on inputs,PASS
+UX08,UI/UX,Empty States,Empty dashboard,"Shows ""No documents"" icon",PASS
+UX09,UI/UX,Page Refresh,F5 on chat page,Maintains current state,PASS
+UX10,System,API Connectivity,Internal test,Frontend calls Backend success,PASS

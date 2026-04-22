@@ -1,0 +1,25 @@
+# --- HOW TO RUN THE PROJECT ---
+
+# 1. RUN BACKEND (FastAPI)
+# Open a new terminal and run these 3 commands:
+cd backend
+.\venv\Scripts\activate
+uvicorn app.main:app --reload --port 8000
+
+# ---------------------------------------------------------
+# 2. RUN FRONTEND (Next.js)
+# Open ANOTHER new terminal and run these 2 commands:
+cd frontend
+npm run dev
+
+# ---------------------------------------------------------
+
+# Note: Make sure the Backend is running before you start using the Frontend!
+
+# ---------------------------------------------------------
+# 3. HOW TO PUSH TO GITHUB (FUTURE UPDATES)
+# Run these 3 commands when you want to save and upload your changes:
+# git add .
+# git commit -m "Describe what you changed"
+# git push
+
